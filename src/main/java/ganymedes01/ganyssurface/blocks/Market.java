@@ -45,7 +45,8 @@ public class Market extends BlockContainer implements IConfigurable {
 	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase player, ItemStack stack) {
 		if (player != null && player instanceof EntityPlayer) {
 			TileEntityMarket tile = Utils.getTileEntity(world, x, y, z, TileEntityMarket.class);
-			tile.setOwner((EntityPlayer) player);
+			if (tile != null)
+				tile.setOwner((EntityPlayer) player);
 		}
 	}
 

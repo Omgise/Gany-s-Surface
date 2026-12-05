@@ -15,6 +15,7 @@ import ganymedes01.ganyssurface.lib.RenderIDs;
 import ganymedes01.ganyssurface.lib.Strings;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockColored;
+import net.minecraft.block.BlockRedstoneDiode;
 import net.minecraft.block.BlockRedstoneWire;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -129,6 +130,12 @@ public class ColouredRedstone extends Block implements IConfigurable {
 			if (id == Blocks.redstone_wire || id instanceof ColouredRedstone && id != this)
 				return 0;
 			else if (id instanceof BlockRedstoneWire)
+				return meta;
+			// Vanilla's BlockRedstoneDiode#getInputStrength reads a redstone wire's own
+			// metadata instead of asking for its weak power, so a wire that is part of a
+			// T-junction still feeds a repeater/comparator. Coloured wire never passes the
+			// `block == Blocks.redstone_wire` check, so answer for it here (issue #79).
+			else if (id instanceof BlockRedstoneDiode)
 				return meta;
 
 			boolean flag = isPoweredOrRepeater(world, x - 1, y, z, 1, this) || !world.getBlock(x - 1, y, z).isNormalCube() && isPoweredOrRepeater(world, x - 1, y - 1, z, -1, this);

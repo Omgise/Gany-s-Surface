@@ -33,7 +33,7 @@ public class TileEntityMarket extends GanysInventory implements ISidedInventory 
 
 	private boolean isSleeping = false;
 	private int tries = 0;
-	private String owner;
+	private String owner = "";
 	private final List<ItemStack> profits = new ArrayList<ItemStack>();
 
 	public TileEntityMarket() {
@@ -81,12 +81,15 @@ public class TileEntityMarket extends GanysInventory implements ISidedInventory 
 	@Override
 	public void writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
-		nbt.setString("owner", owner);
+		nbt.setString("owner", owner == null ? "" : owner);
 
 		NBTTagList tags = new NBTTagList();
 		for (int i = 0; i < profits.size(); i++) {
-			NBTTagCompound data = new NBTTagCompound();
-			tags.appendTag(profits.get(i).writeToNBT(data));
+			ItemStack profit = profits.get(i);
+			if (profit != null) {
+				NBTTagCompound data = new NBTTagCompound();
+				tags.appendTag(profit.writeToNBT(data));
+			}
 		}
 		nbt.setTag("profits", tags);
 	}
@@ -98,8 +101,11 @@ public class TileEntityMarket extends GanysInventory implements ISidedInventory 
 
 		NBTTagList tags = nbt.getTagList("profits", 10);
 		profits.clear();
-		for (int i = 0; i < tags.tagCount(); i++)
-			profits.add(ItemStack.loadItemStackFromNBT(tags.getCompoundTagAt(i)));
+		for (int i = 0; i < tags.tagCount(); i++) {
+			ItemStack profit = ItemStack.loadItemStackFromNBT(tags.getCompoundTagAt(i));
+			if (profit != null)
+				profits.add(profit);
+		}
 	}
 
 	@Override
@@ -135,7 +141,7 @@ public class TileEntityMarket extends GanysInventory implements ISidedInventory 
 			IInventory boundInvt = getBoundInventory();
 			if (boundInvt != null)
 				for (ItemStack profit : profits)
-					if (InventoryUtils.addStackToInventory(boundInvt, profit)) {
+					if (profit != null && InventoryUtils.addStackToInventory(boundInvt, profit)) {
 						profits.remove(profit);
 						return;
 					}

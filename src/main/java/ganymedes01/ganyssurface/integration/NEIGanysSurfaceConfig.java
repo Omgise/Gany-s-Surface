@@ -37,10 +37,13 @@ public class NEIGanysSurfaceConfig implements IConfigureNEI {
 			API.registerGuiOverlayHandler(GuiPortableDualWorkTable.class, new DefaultOverlayHandler(5 + 75, 11), "crafting");
 		}
 
-		if (GanysSurface.enableNoRecipeConflict) {
-			API.registerGuiOverlay(GuiCraftingTable.class, "crafting");
-			API.registerGuiOverlayHandler(GuiCraftingTable.class, new DefaultOverlayHandler(), "crafting");
-		}
+		// GuiCraftingTable is opened whenever the vanilla crafting table is hijacked
+		// (enableNoRecipeConflictForCrafTable), which is independent of the result
+		// selection master switch (enableNoRecipeConflict). Registering it only under
+		// the master switch left NEI without an overlay handler for the hijacked GUI,
+		// so its "+" button reported "Mismatch Crafting Grid" (issue #85).
+		API.registerGuiOverlay(GuiCraftingTable.class, "crafting");
+		API.registerGuiOverlayHandler(GuiCraftingTable.class, new DefaultOverlayHandler(), "crafting");
 
 		if (GanysSurface.enableOMC) {
 			API.registerRecipeHandler(new OMCYieldHandler());

@@ -70,7 +70,7 @@ public class TileEntityBlockDetector extends GanysInventory implements ISidedInv
 	}
 
 	private boolean checkBlock(ItemStack filter, ForgeDirection dir) {
-		if (filter == null)
+		if (filter == null || dir == null)
 			return false;
 
 		int x = xCoord + dir.offsetX;

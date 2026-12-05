@@ -63,6 +63,8 @@ public class ItemDisplay extends BlockContainer implements ISubBlocksBlock, ICon
 			return false;
 		else {
 			TileEntityItemDisplay tile = Utils.getTileEntity(world, x, y, z, TileEntityItemDisplay.class);
+			if (tile == null)
+				return false;
 			if (tile.getDisplayItem() == null && player.getCurrentEquippedItem() != null) {
 				tile.addItemToDisplay(player.getCurrentEquippedItem());
 				player.getCurrentEquippedItem().stackSize--;

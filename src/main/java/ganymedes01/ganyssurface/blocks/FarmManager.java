@@ -65,7 +65,8 @@ public class FarmManager extends BlockContainer implements IConfigurable {
 		if (world.isRemote)
 			return;
 		TileEntityFarmManager tile = Utils.getTileEntity(world, x, y, z, TileEntityFarmManager.class);
-		tile.redstoneActive = world.isBlockIndirectlyGettingPowered(x, y, z);
+		if (tile != null)
+			tile.redstoneActive = world.isBlockIndirectlyGettingPowered(x, y, z);
 	}
 
 	@Override

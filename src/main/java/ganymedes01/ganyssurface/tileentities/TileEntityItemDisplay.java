@@ -60,7 +60,10 @@ public class TileEntityItemDisplay extends GanysInventory implements IPacketHand
 	@Override
 	public void markDirty() {
 		super.markDirty();
-		PacketHandler.sendToAll(getPacket());
+		// Only the server owns this state; a client-side send would target the
+		// server channel with no world attached to the tile yet.
+		if (worldObj != null && !worldObj.isRemote)
+			PacketHandler.sendToAll(getPacket());
 	}
 
 	@Override

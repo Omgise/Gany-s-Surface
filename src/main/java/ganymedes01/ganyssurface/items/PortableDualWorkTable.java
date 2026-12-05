@@ -45,7 +45,7 @@ public class PortableDualWorkTable extends Item implements IConfigurable {
 
 	public static TileEntityDualWorkTable getTile(ItemStack stack) {
 		TileEntityDualWorkTable tile = new TileEntityDualWorkTable();
-		if (!stack.hasTagCompound())
+		if (stack == null || !stack.hasTagCompound())
 			return tile;
 
 		tile.readFromNBT(stack.getTagCompound().getCompoundTag("Inventory"));

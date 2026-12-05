@@ -49,6 +49,9 @@ public class AutoEncaser extends BlockContainer implements IConfigurable {
 		if (player.isSneaking())
 			return false;
 		else {
+			TileEntityAutoEncaser tile = Utils.getTileEntity(world, x, y, z, TileEntityAutoEncaser.class);
+			if (tile == null)
+				return false;
 			player.openGui(GanysSurface.instance, GUIsID.AUTO_ENCASER.ordinal(), world, x, y, z);
 			return true;
 		}

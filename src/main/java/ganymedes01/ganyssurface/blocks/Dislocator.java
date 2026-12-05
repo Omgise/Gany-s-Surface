@@ -79,6 +79,9 @@ public class Dislocator extends BlockContainer implements IConfigurable {
 	}
 
 	public void breakSurroundingBlock(World world, int xCoord, int yCoord, int zCoord, ForgeDirection dir) {
+		if (dir == null)
+			return;
+
 		int x = xCoord + dir.offsetX;
 		int y = yCoord + dir.offsetY;
 		int z = zCoord + dir.offsetZ;

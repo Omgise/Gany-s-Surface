@@ -1,10 +1,12 @@
 package ganymedes01.ganyssurface.network.packet;
 
 import ganymedes01.ganyssurface.GanysSurface;
+import ganymedes01.ganyssurface.ModItems;
 import ganymedes01.ganyssurface.lib.GUIsID;
 import ganymedes01.ganyssurface.network.PacketHandler.PacketType;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 /**
@@ -43,6 +45,16 @@ public class PacketPortWorkTable extends CustomPacket {
 
 	@Override
 	public void handleServerSide(World world, EntityPlayer player) {
+		// The slot comes from the client, so it is untrusted: an out-of-range
+		// slot would throw in getStackInSlot and a stale slot (item moved
+		// between key press and handling) would hand a null stack to the
+		// container.
+		if (slot < 0 || slot >= player.inventory.getSizeInventory())
+			return;
+		ItemStack stack = player.inventory.getStackInSlot(slot);
+		if (stack == null || stack.getItem() != ModItems.portalDualWorkTable)
+			return;
+
 		player.openGui(GanysSurface.instance, GUIsID.PORTABLE_DUAL_WORK_TABLE.ordinal(), world, slot, 0, 0);
 	}
 }

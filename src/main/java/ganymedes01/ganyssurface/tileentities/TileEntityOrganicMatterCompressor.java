@@ -86,6 +86,8 @@ public class TileEntityOrganicMatterCompressor extends GanysInventory implements
 
 	@Override
 	public boolean isItemValidForSlot(int slot, ItemStack stack) {
+		if (stack == null)
+			return false;
 		if (slot == 9)
 			return stack.getItem() == Items.coal && stack.getItemDamage() == 0;
 		else if (slot < 9)

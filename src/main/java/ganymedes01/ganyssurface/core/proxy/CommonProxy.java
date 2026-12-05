@@ -134,31 +134,31 @@ public class CommonProxy implements IGuiHandler {
 		GUIsID guiID = GUIsID.values()[ID];
 		switch (guiID) {
 			case BLOCK_DETECTOR:
-				return new ContainerBlockDetector(player.inventory, (TileEntityBlockDetector) tile);
+				return tile instanceof TileEntityBlockDetector ? new ContainerBlockDetector(player.inventory, (TileEntityBlockDetector) tile) : null;
 			case WORK_TABLE:
-				return new ContainerWorkTable(player.inventory, (TileEntityWorkTable) tile);
+				return tile instanceof TileEntityWorkTable ? new ContainerWorkTable(player.inventory, (TileEntityWorkTable) tile) : null;
 			case ORGANIC_MATTER_COMPRESSOR:
-				return new ContainerOrganicMatterCompressor(player.inventory, (TileEntityOrganicMatterCompressor) tile);
+				return tile instanceof TileEntityOrganicMatterCompressor ? new ContainerOrganicMatterCompressor(player.inventory, (TileEntityOrganicMatterCompressor) tile) : null;
 			case PLANTER:
-				return new ContainerPlanter(player.inventory, (TileEntityPlanter) tile);
+				return tile instanceof TileEntityPlanter ? new ContainerPlanter(player.inventory, (TileEntityPlanter) tile) : null;
 			case INK_HARVESTER:
-				return new ContainerInkHarvester(player.inventory, (TileEntityInkHarvester) tile);
+				return tile instanceof TileEntityInkHarvester ? new ContainerInkHarvester(player.inventory, (TileEntityInkHarvester) tile) : null;
 			case DUAL_WORK_TABLE:
-				return new ContainerDualWorkTable(player.inventory, (TileEntityDualWorkTable) tile);
+				return tile instanceof TileEntityDualWorkTable ? new ContainerDualWorkTable(player.inventory, (TileEntityDualWorkTable) tile) : null;
 			case FARM_MANAGER:
-				return new ContainerFarmManager(player.inventory, (TileEntityFarmManager) tile);
+				return tile instanceof TileEntityFarmManager ? new ContainerFarmManager(player.inventory, (TileEntityFarmManager) tile) : null;
 			case PORTABLE_DUAL_WORK_TABLE:
 				return new ContainerPortableDualWorkTable(player, x);
 			case ENCASING_BENCH:
 				return new ContainerEncasingBench(player.inventory);
 			case AUTO_ENCASER:
-				return new ContainerAutoEncaser(player.inventory, (TileEntityAutoEncaser) tile);
+				return tile instanceof TileEntityAutoEncaser ? new ContainerAutoEncaser(player.inventory, (TileEntityAutoEncaser) tile) : null;
 			case GEARALYSER:
 				return new ContainerGearalyser(player.inventory);
 			case CRAFTING_TABLE_NO_CONFLICT:
 				return new ContainerCraftingTable(player.inventory, world, x, y, z);
 			case MARKET:
-				return new ContainerMarket(player.inventory, (TileEntityMarket) tile);
+				return tile instanceof TileEntityMarket ? new ContainerMarket(player.inventory, (TileEntityMarket) tile) : null;
 			default:
 				return null;
 		}
@@ -170,31 +170,31 @@ public class CommonProxy implements IGuiHandler {
 		GUIsID guiID = GUIsID.values()[ID];
 		switch (guiID) {
 			case BLOCK_DETECTOR:
-				return new GuiBlockDetector(player.inventory, (TileEntityBlockDetector) tile);
+				return tile instanceof TileEntityBlockDetector ? new GuiBlockDetector(player.inventory, (TileEntityBlockDetector) tile) : null;
 			case WORK_TABLE:
-				return new GuiWorkTable(player.inventory, (TileEntityWorkTable) tile);
+				return tile instanceof TileEntityWorkTable ? new GuiWorkTable(player.inventory, (TileEntityWorkTable) tile) : null;
 			case ORGANIC_MATTER_COMPRESSOR:
-				return new GuiOrganicMatterCompressor(player.inventory, (TileEntityOrganicMatterCompressor) tile);
+				return tile instanceof TileEntityOrganicMatterCompressor ? new GuiOrganicMatterCompressor(player.inventory, (TileEntityOrganicMatterCompressor) tile) : null;
 			case PLANTER:
-				return new GuiPlanter(player.inventory, (TileEntityPlanter) tile);
+				return tile instanceof TileEntityPlanter ? new GuiPlanter(player.inventory, (TileEntityPlanter) tile) : null;
 			case INK_HARVESTER:
-				return new GuiInkHarvester(player.inventory, (TileEntityInkHarvester) tile);
+				return tile instanceof TileEntityInkHarvester ? new GuiInkHarvester(player.inventory, (TileEntityInkHarvester) tile) : null;
 			case DUAL_WORK_TABLE:
-				return new GuiDualWorkTable(player.inventory, (TileEntityDualWorkTable) tile);
+				return tile instanceof TileEntityDualWorkTable ? new GuiDualWorkTable(player.inventory, (TileEntityDualWorkTable) tile) : null;
 			case FARM_MANAGER:
-				return new GuiFarmManager(player.inventory, (TileEntityFarmManager) tile);
+				return tile instanceof TileEntityFarmManager ? new GuiFarmManager(player.inventory, (TileEntityFarmManager) tile) : null;
 			case PORTABLE_DUAL_WORK_TABLE:
 				return new GuiPortableDualWorkTable(player, x);
 			case ENCASING_BENCH:
 				return new GuiEncasingBench(player.inventory);
 			case AUTO_ENCASER:
-				return new GuiAutoEncaser(player.inventory, (TileEntityAutoEncaser) tile);
+				return tile instanceof TileEntityAutoEncaser ? new GuiAutoEncaser(player.inventory, (TileEntityAutoEncaser) tile) : null;
 			case GEARALYSER:
 				return new GuiGearalyser(player.inventory);
 			case CRAFTING_TABLE_NO_CONFLICT:
 				return new GuiCraftingTable(player.inventory, world, x, y, z);
 			case MARKET:
-				return new GuiMarket(player.inventory, (TileEntityMarket) tile);
+				return tile instanceof TileEntityMarket ? new GuiMarket(player.inventory, (TileEntityMarket) tile) : null;
 			default:
 				return null;
 		}
