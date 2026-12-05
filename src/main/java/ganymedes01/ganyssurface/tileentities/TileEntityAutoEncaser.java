@@ -106,7 +106,7 @@ public class TileEntityAutoEncaser extends GanysInventory implements ISidedInven
 			return InventoryUtils.isItemOre(stack, "plankWood");
 		else if (slot == 9)
 			return false;
-		else if (slot >= 0 || slot <= 8)
+		else if (slot >= 0 && slot <= 8)
 			if (inventory[11] != null)
 				return InventoryUtils.areStacksTheSame(inventory[11], stack, false);
 			else {

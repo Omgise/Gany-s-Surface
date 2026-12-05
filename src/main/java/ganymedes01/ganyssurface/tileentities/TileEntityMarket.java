@@ -1,6 +1,7 @@
 package ganymedes01.ganyssurface.tileentities;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -137,14 +138,25 @@ public class TileEntityMarket extends GanysInventory implements ISidedInventory 
 	}
 
 	private void addBufferToEnderChest() {
-		if (!profits.isEmpty()) {
-			IInventory boundInvt = getBoundInventory();
-			if (boundInvt != null)
-				for (ItemStack profit : profits)
-					if (profit != null && InventoryUtils.addStackToInventory(boundInvt, profit)) {
-						profits.remove(profit);
-						return;
-					}
+		if (profits.isEmpty())
+			return;
+		IInventory boundInvt = getBoundInventory();
+		if (boundInvt == null)
+			return;
+
+		for (Iterator<ItemStack> iterator = profits.iterator(); iterator.hasNext();) {
+			ItemStack profit = iterator.next();
+			if (profit == null) {
+				iterator.remove();
+				continue;
+			}
+			if (InventoryUtils.addStackToInventory(boundInvt, profit)) {
+				// addStackToInventory can merge only part of the stack; keep the
+				// remainder in the buffer instead of dropping it.
+				if (profit.stackSize <= 0)
+					iterator.remove();
+				return;
+			}
 		}
 	}
 
