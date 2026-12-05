@@ -8,8 +8,11 @@ import ganymedes01.ganyssurface.ModBlocks;
 import ganymedes01.ganyssurface.ModItems;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiCraftingTable;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiDualWorkTable;
+import ganymedes01.ganyssurface.client.gui.inventory.GuiEncasingBench;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiPortableDualWorkTable;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiWorkTable;
+import ganymedes01.ganyssurface.integration.nei.DualWorkTableOverlayHandler;
+import ganymedes01.ganyssurface.integration.nei.EncasingBenchOverlayHandler;
 import ganymedes01.ganyssurface.integration.nei.MarketSalesHandler;
 import ganymedes01.ganyssurface.integration.nei.OMCYieldHandler;
 import ganymedes01.ganyssurface.lib.Reference;
@@ -31,11 +34,19 @@ public class NEIGanysSurfaceConfig implements IConfigureNEI {
 			API.registerGuiOverlay(GuiWorkTable.class, "crafting");
 			API.registerGuiOverlayHandler(GuiWorkTable.class, new DefaultOverlayHandler(), "crafting");
 
+			// The dual table has two independent grids and one + button. The custom
+			// handler fills the first empty grid (right first), so two different
+			// recipes can be placed one after the other. The ghost overlay stays over
+			// the right grid and is only drawn on empty slots.
+			DualWorkTableOverlayHandler dual = new DualWorkTableOverlayHandler();
 			API.registerGuiOverlay(GuiDualWorkTable.class, "crafting", 5 + 75, 11);
-			API.registerGuiOverlayHandler(GuiDualWorkTable.class, new DefaultOverlayHandler(5 + 75, 11), "crafting");
+			API.registerGuiOverlayHandler(GuiDualWorkTable.class, dual, "crafting");
 			API.registerGuiOverlay(GuiPortableDualWorkTable.class, "crafting", 5 + 75, 11);
-			API.registerGuiOverlayHandler(GuiPortableDualWorkTable.class, new DefaultOverlayHandler(5 + 75, 11), "crafting");
+			API.registerGuiOverlayHandler(GuiPortableDualWorkTable.class, dual, "crafting");
 		}
+
+		if (GanysSurface.enableEncasers)
+			API.registerGuiOverlayHandler(GuiEncasingBench.class, new EncasingBenchOverlayHandler(), "crafting");
 
 		// GuiCraftingTable is opened whenever the vanilla crafting table is hijacked
 		// (enableNoRecipeConflictForCrafTable), which is independent of the result
