@@ -8,11 +8,9 @@ import ganymedes01.ganyssurface.ModBlocks;
 import ganymedes01.ganyssurface.ModItems;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiCraftingTable;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiDualWorkTable;
-import ganymedes01.ganyssurface.client.gui.inventory.GuiEncasingBench;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiPortableDualWorkTable;
 import ganymedes01.ganyssurface.client.gui.inventory.GuiWorkTable;
 import ganymedes01.ganyssurface.integration.nei.DualWorkTableOverlayHandler;
-import ganymedes01.ganyssurface.integration.nei.EncasingBenchOverlayHandler;
 import ganymedes01.ganyssurface.integration.nei.MarketSalesHandler;
 import ganymedes01.ganyssurface.integration.nei.OMCYieldHandler;
 import ganymedes01.ganyssurface.lib.Reference;
@@ -44,9 +42,6 @@ public class NEIGanysSurfaceConfig implements IConfigureNEI {
 			API.registerGuiOverlay(GuiPortableDualWorkTable.class, "crafting", 5 + 75, 11);
 			API.registerGuiOverlayHandler(GuiPortableDualWorkTable.class, dual, "crafting");
 		}
-
-		if (GanysSurface.enableEncasers)
-			API.registerGuiOverlayHandler(GuiEncasingBench.class, new EncasingBenchOverlayHandler(), "crafting");
 
 		// GuiCraftingTable is opened whenever the vanilla crafting table is hijacked
 		// (enableNoRecipeConflictForCrafTable), which is independent of the result
