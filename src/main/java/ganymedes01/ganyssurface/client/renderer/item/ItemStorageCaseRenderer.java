@@ -53,18 +53,6 @@ public class ItemStorageCaseRenderer implements IItemRenderer {
 			return;
 
 		// Render stored item on the crate's faces
-		offset = 0;
-		OpenGLHelper.pushMatrix();
-		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
-			OpenGLHelper.translate(0.5, 0.5, 0.5);
-			offset = 0.001;
-		} else if (type == ItemRenderType.ENTITY) {
-			OpenGLHelper.scale(0.5F, 0.5F, 0.5F);
-			offset = 0.001;
-		} else if (type == ItemRenderType.INVENTORY) {
-
-		}
-
 		ItemStack s = StorageCase.getStoredStack(stack);
 
 		int count = 0;
@@ -76,6 +64,21 @@ public class ItemStorageCaseRenderer implements IItemRenderer {
 
 		if (s == null)
 			return;
+
+		offset = 0;
+		OpenGLHelper.pushMatrix();
+		if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
+			OpenGLHelper.translate(0.5, 0.5, 0.5);
+			offset = 0.001;
+		} else if (type == ItemRenderType.ENTITY) {
+			OpenGLHelper.scale(0.5F, 0.5F, 0.5F);
+			offset = 0.001;
+		} else if (type == ItemRenderType.INVENTORY) {
+			// The stored item decals sit exactly on the crate faces. In the GUI's
+			// (orthographic) depth range that is coplanar enough to z-fight, so the
+			// decals flicker; push them a little further along the face normal.
+			offset = 0.01;
+		}
 
 		renderStacksOnBlock(type, s, offset);
 
